@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emirhan Kabasolak | Atelier Noir Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">EK<span>.NOIR</span></a>
+      <nav class="nav-links">
+        <a href="#about">Hakkımda</a>
+        <a href="#skills">Yetenekler</a>
+        <a href="#lab3d">3D Lab</a>
+        <a href="#ecu">ECU Sim</a>
+        <a href="#projects">Projeler</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#contact">İletişim</a>
+      </nav>
+      <button id="themeToggle" class="btn-outline" aria-label="Tema Değiştir">☀ Tema</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-badge">BTO 125 Final Portfolio · OSTİM Teknik Üniversitesi</div>
+      <h1>Sistem Programlama &amp; <span class="accent">Modern Web</span> Mimarisi</h1>
+      <p class="hero-sub">
+        Ben <strong>Emirhan Kabasolak</strong>. Bilgisayar Programcılığı öğrencisi olarak C ile düşük seviyeli sistem araçları geliştiriyor, performans odaklı web arayüzleri ve otomotiv elektroniği simülasyonları tasarlıyorum.
+      </p>
+      <div class="hero-actions">
+        <a href="#lab3d" class="btn-primary">3D Laboratuvarı İncele</a>
+        <a href="#projects" class="btn-outline">Projeleri Gör</a>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS -->
+    <section id="about" class="section container">
+      <h2 class="section-title">Hakkımda &amp; Teknik Profil</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Akademik &amp; Teknik Odak</h3>
+          <p>
+            OSTİM Teknik Üniversitesi Bilişim Teknolojileri MYO bünyesinde Bilgisayar Programcılığı eğitimi alıyorum.
+            Görsel tasarım ve yaratıcılıkla birleştirdiğim temiz, modüler ve yüksek performanslı kod yapıları üretmeye odaklanıyorum.
+          </p>
+          <p class="muted" style="margin-top: 12px;">
+            Dış kütüphanelere bağlı kalmadan saf HTML5, CSS3 ve Vanilla JavaScript ile etkileşimli uygulamalar geliştirme ve C diliyle sistem izleme/güvenlik araçları yazma konularında aktif projeler üretiyorum.
+          </p>
+        </div>
+        <div id="skills" class="card">
+          <h3>Yetenek Seti</h3>
+          <div class="skill-list">
+            <div class="skill-item"><span>C Sistem Programlama</span><strong>%90</strong></div>
+            <div class="bar"><div class="fill" style="width:90%"></div></div>
+            <div class="skill-item"><span>HTML5 &amp; Modern CSS3</span><strong>%92</strong></div>
+            <div class="bar"><div class="fill" style="width:92%"></div></div>
+            <div class="skill-item"><span>Vanilla JavaScript &amp; Canvas</span><strong>%85</strong></div>
+            <div class="bar"><div class="fill" style="width:85%"></div></div>
+            <div class="skill-item"><span>Git, GitHub Pages &amp; Donanım</span><strong>%88</strong></div>
+            <div class="bar"><div class="fill" style="width:88%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D LAB -->
+    <section id="lab3d" class="section container">
+      <h2 class="section-title">İnteraktif 3D Parça Laboratuvarı</h2>
+      <div class="card lab-grid">
+        <div class="canvas-wrap">
+          <canvas id="partCanvas" width="600" height="360"></canvas>
+          <div class="canvas-hint">Mouse ile sürükleyip döndürebilirsiniz</div>
+        </div>
+        <div class="lab-controls">
+          <h3>Parça Seçimi</h3>
+          <div class="chip-group" id="partButtons">
+            <button class="chip active" data-part="turbo">Turboşarj</button>
+            <button class="chip" data-part="intercooler">Intercooler</button>
+            <button class="chip" data-part="downpipe">Downpipe</button>
+            <button class="chip" data-part="ecu">ECU Modülü</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="wireframeToggle" /> Tel Kafes (Wireframe)</label>
+            <label><input type="checkbox" id="explodeToggle" /> Patlatılmış Görünüm</label>
+          </div>
+          <div id="partInfo" class="info-box">
+            <strong>Turboşarj:</strong> Egzoz gazı enerjisiyle kompresör pervanesini çevirerek motora yüksek basınçlı hava gönderir.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECU SIMULATOR -->
+    <section id="ecu" class="section container">
+      <h2 class="section-title">EK Tuning — ECU Performans Simülatörü</h2>
+      <div class="card">
+        <div class="chip-group" id="stageButtons">
+          <button class="chip active" data-stage="0">Stock (0)</button>
+          <button class="chip" data-stage="1">Stage 1</button>
+          <button class="chip" data-stage="2">Stage 2</button>
+          <button class="chip" data-stage="3">Stage 3</button>
+        </div>
+        <div class="ecu-grid">
+          <canvas id="dynoCanvas" width="560" height="260"></canvas>
+          <div class="ecu-stats">
+            <div class="stat-card"><span>Güç (HP)</span><strong id="hpVal">190 HP</strong></div>
+            <div class="stat-card"><span>Tork (Nm)</span><strong id="nmVal">320 Nm</strong></div>
+            <div class="stat-card"><span>0-100 km/s</span><strong id="accVal">7.4 sn</strong></div>
+            <p id="stageDesc" class="muted">Fabrika çıkışı standart yakıt ve turbo basınç haritası. Maksimum dayanıklılık ve günlük konfor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <h2 class="section-title">Proje Galerisi</h2>
+      <div class="chip-group" id="projectFilters">
+        <button class="chip active" data-filter="all">Tümü</button>
+        <button class="chip" data-filter="c">C Sistem</button>
+        <button class="chip" data-filter="web">Web Tasarım</button>
+        <button class="chip" data-filter="auto">Otomotiv / EK Tuning</button>
+      </div>
+      <div class="grid-3" id="projectGrid">
+        <article class="card project-card" data-cat="c">
+          <span class="tag">C Programming</span>
+          <h3>sistem_izle.c</h3>
+          <p>CPU, bellek ve sistem sağlığı metriklerini gerçek zamanlı izleyen hafif terminal aracı.</p>
+        </article>
+        <article class="card project-card" data-cat="c">
+          <span class="tag">C Programming</span>
+          <h3>proje2_izleme.c</h3>
+          <p>Dosya sistemi bütünlüğünü denetleyen ve değişikliklerde otomatik yedekleme alan izleme sistemi.</p>
+        </article>
+        <article class="card project-card" data-cat="c">
+          <span class="tag">Security / C</span>
+          <h3>guvenlik_denetim.c</h3>
+          <p>Erişim yetkilerini kontrol eden ve detaylı güvenlik denetim raporları üreten sistem aracı.</p>
+        </article>
+        <article class="card project-card" data-cat="web">
+          <span class="tag">HTML5 / CSS3</span>
+          <h3>OSTİM Dijital Oyun Zirvesi</h3>
+          <p>Semantik HTML5, Flexbox düzeni ve kayıt formu içeren responsive etkinlik arayüzü.</p>
+        </article>
+        <article class="card project-card" data-cat="auto">
+          <span class="tag">Girişimcilik</span>
+          <h3>EK Tuning Konsepti</h3>
+          <p>Otomotiv yazılım kalibrasyonu, Stage performans analizi ve donanım optimizasyonu projesi.</p>
+        </article>
+        <article class="card project-card" data-cat="web">
+          <span class="tag">Vanilla JS</span>
+          <h3>Atelier Noir Portfolio</h3>
+          <p>Sıfır dış bağımlılıkla geliştirilmiş, 3D Canvas motorlu ve terminalli kişisel portfolyo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="terminal" class="section container">
+      <h2 class="section-title">İnteraktif Mini-Terminal</h2>
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">emirhan@atelier-noir:~</span>
+        </div>
+        <div id="termOutput" class="term-output">
+          <div>Atelier Noir Shell v1.0 — Komutları görmek için <strong>help</strong> yazıp Enter'a basın.</div>
+        </div>
+        <div class="term-input-row">
+          <span class="prompt">$</span>
+          <input type="text" id="termInput" placeholder="help, whoami, skills, projects, contact, clear..." autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <h2 class="section-title">İletişim</h2>
+      <div class="card contact-card">
+        <p>E-posta: <a href="mailto:260501027@ostimteknik.edu.tr">260501027@ostimteknik.edu.tr</a></p>
+        <p>GitHub: <a href="https://github.com/Emirhankabasolak" target="_blank" rel="noopener">github.com/Emirhankabasolak</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© 2027 Emirhan Kabasolak — BTO 125 Final Project</span>
+    <a href="#top" class="back-top">↑ Yukarı Çık</a>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
